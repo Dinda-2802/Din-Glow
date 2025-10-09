@@ -76,7 +76,7 @@ class _SplashScreenState extends State<SplashScreen>
                 duration: const Duration(seconds: 3),
                 opacity: _opacity,
                 child: const Text(
-                  'Welcome to DinGlow',
+                  '           Welcome to DinGlow',
                   style: TextStyle(
                     fontSize: 42,
                     fontWeight: FontWeight.bold,
