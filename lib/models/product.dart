@@ -17,6 +17,9 @@ class Product {
   final String benefits; // manfaat utama
   final int stock; // stok tersedia
 
+  // Tambahkan properti averageRating
+  final double averageRating; // nilai rata-rata rating, misal 4.5
+
   Product({
     required this.id,
     required this.name,
@@ -28,12 +31,13 @@ class Product {
     required this.ingredients,
     required this.benefits,
     required this.stock,
+    this.averageRating = 0, // default 0
   }) : _price = price;
 
   /// Getter harga normal (bisa dioverride oleh subclass seperti Discount)
   double get price => _price;
 
-  get rating => null;
+  static get allProducts => null;
 
   /// Memberikan pesan sesuai jenis produk
   String getCategoryMessage() {

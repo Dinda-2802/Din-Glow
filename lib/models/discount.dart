@@ -10,11 +10,12 @@ class Discount extends Product {
     required double price,
     required String image,
     required String category,
-    required String brand,       
-    required String ingredients,  
-    required String benefits,    
-    required int stock,          
-    required double discount,    
+    required String brand,
+    required String ingredients,
+    required String benefits,
+    required int stock,
+    required double discount,
+    double averageRating = 4.5,
   })  : _discount = discount,
         super(
           id: id,
@@ -27,6 +28,7 @@ class Discount extends Product {
           ingredients: ingredients,
           benefits: benefits,
           stock: stock,
+          averageRating: averageRating,
         );
 
   double get discount => _discount;
@@ -37,7 +39,6 @@ class Discount extends Product {
     }
   }
 
-  /// Override harga agar otomatis terpotong diskon
   @override
   double get price => super.price * (1 - _discount / 100);
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'category_screen.dart';
+import 'sign_up_page.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -16,24 +18,34 @@ class _LoginPageState extends State<LoginPage> {
   bool _obscurePassword = true;
   bool _isLoading = false;
 
+  // Fungsi login dengan validasi SharedPreferences
   void _login() async {
     setState(() => _isLoading = true);
 
-    // simulasi proses login
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 1)); // simulasi loading
+
+    final prefs = await SharedPreferences.getInstance();
+    final registeredEmail = prefs.getString('registered_email');
+    final registeredPassword = prefs.getString('registered_password');
 
     setState(() => _isLoading = false);
 
     if (!mounted) return;
 
-    final String username = emailController.text.split('@').first.isEmpty
-        ? 'User'
-        : emailController.text.split('@').first;
-
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => CategoryScreen(username: username)),
-    );
+    if (emailController.text.trim() == registeredEmail &&
+        passwordController.text.trim() == registeredPassword) {
+      final username = emailController.text.split('@').first;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => CategoryScreen(username: username),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Email atau password salah!")),
+      );
+    }
   }
 
   void _loginWithGoogle() {
@@ -45,8 +57,9 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _signUp() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Halaman Sign Up belum diimplementasikan")),
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SignUpPage()),
     );
   }
 
@@ -115,8 +128,7 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           onPressed: () {
                             setState(
-                              () => _obscurePassword = !_obscurePassword,
-                            );
+                                () => _obscurePassword = !_obscurePassword);
                           },
                         ),
                         border: OutlineInputBorder(
@@ -126,7 +138,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     const SizedBox(height: 20),
 
-                    // Tombol Login pakai ElevatedButton
+                    // Tombol Login
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
